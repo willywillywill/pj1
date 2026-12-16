@@ -1,0 +1,13 @@
+
+
+<launch>
+    <include file="$(find astra_camera)/launch/astra_pro.launch">
+            <arg name="camera_name" value="camera"/>
+            <arg name="depth_align" value="true"/>
+            <arg name="enable_point_cloud" value="true"/>
+            <arg name="enable_point_cloud_xyzrgb" value="true"/>
+            <arg name="enable_color" value="true"/>
+            <arg name="enable_depth" value="true"/>
+            <arg name="enable_ir" value="false"/>          
+    </include> 
+</launch>

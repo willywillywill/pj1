@@ -1,0 +1,10 @@
+<launch>
+    <node
+        pkg="yolo"
+        type="yolo.py"
+        output="screen"
+        name="yolo" >
+        <param name="model" value="/ros_ws/src/yolo/models/yolo26n_ncnn_model"/>
+    </node>
+
+</launch>
