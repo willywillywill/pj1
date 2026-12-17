@@ -24,7 +24,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-noetic-backward-ros \
     ros-noetic-image-transport \
     ros-noetic-camera-info-manager \
-    ros-noetic-image-geometry
+    ros-noetic-image-geometry \
+    ros-noetic-joy \
+    ros-noetic-ackermann-msgs \
+    ros-noetic-rqt \
+    ros-noetic-rqt-graph \
+    ros-noetic-robot-state-publisher \
+    ros-noetic-xacro \
+    python3-pyside2.qtcore \
+    python3-pyside2.qtgui \
+    python3-pyside2.qtwidgets \
+    ros-noetic-python-qt-binding \
+    python3-pyqt5 \
+    python3-pyqt5.qtquick \
+    python3-pyqt5.qtsvg \
+    python3-pyqt5.qtwebkit
     nano \
     git \
     x11-apps \
@@ -64,3 +78,5 @@ RUN rosdep update
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc && \
     echo "source ./devel/setup.bash" >> ~/.bashrc
 ENV PATH="/opt/yolo_env/bin:$PATH"
+
+# pip install --no-cache-dir git+https://github.com/RobLibs/Rosmaster_Lib@V3.3.9 ipywidgets

@@ -2,7 +2,7 @@
   <arg name="model" default="/ros_ws/src/yolo/models/yolo26n_ncnn_model"/>
   <arg name="rgb_topic" default="/camera/color/image_raw"/>
   <arg name="depth_topic" default="/camera/depth/image_raw"/>
-  <arg name="classes" default=""/>
+  <arg name="classes" default="1,2"/>
   <arg name="max_depth" default="3.0"/>
   
   <node pkg="yolo" type="yolo_filter_node.py" name="yolo26_rgbd_filter" output="screen">
