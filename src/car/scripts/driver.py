@@ -49,6 +49,13 @@ class RosmasterDriver:
             self.command_callback,
             queue_size=10,
         )
+        self.beep_sub = rospy.Subscriber(
+            "/beep_cmd",
+            rospy.msg.Bool,
+            self.beep_callback,
+            queue_size=10,
+        )
+
         self.bot.set_car_motion(0.0, 0.0, 0.0)
 
         rospy.on_shutdown(self.shutdown)
@@ -63,6 +70,15 @@ class RosmasterDriver:
             rospy.logerr_throttle(
                 2.0,
                 "rosmaster_driver -> motor command failed: %s",
+                str(exc),
+            )
+    def beep_callback(self, msg):
+        try:
+            self.bot.set_beep(msg.data)
+        except Exception as exc:
+            rospy.logerr_throttle(
+                2.0,
+                "rosmaster_driver -> beep command failed: %s",
                 str(exc),
             )
 
