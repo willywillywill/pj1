@@ -31,6 +31,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-noetic-rqt-graph \
     ros-noetic-robot-state-publisher \
     ros-noetic-xacro \
+    ros-noetic-rtabmap-ros \
+    ros-noetic-backward-ros \
+    ros-noetic-cv-bridge \
+    ros-noetic-image-transport \
+    ros-noetic-image-geometry \
+    ros-noetic-camera-info-manager \
     python3-pyside2.qtcore \
     python3-pyside2.qtgui \
     python3-pyside2.qtwidgets \

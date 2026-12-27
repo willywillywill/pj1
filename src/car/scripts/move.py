@@ -24,6 +24,10 @@ class joy2ackermann:
         self.min_vx = 0.05
         self.start_vx = 0.3
 
+        self.s30_vx = 0.83 # X 3
+        self.s40_vx = 1.11 # Y 4
+        self.s50_vx = 1.39 # B 1
+
         self.vx = 0
         self.wz = 0
     
@@ -49,7 +53,7 @@ class joy2ackermann:
     def run(self):
         rate = rospy.Rate(self.publish_rate)
         while not rospy.is_shutdown():
-            #print("cmd-> ", self.vx, self.wz)
+            print("cmd-> ", self.vx, self.wz)
 
             ackermann_msg = AckermannDriveStamped()
             ackermann_msg.header.stamp = rospy.Time.now()
@@ -60,6 +64,13 @@ class joy2ackermann:
         
 
     def joy_callback(self, msg):
+        if msg.buttons[3] == 1:
+            self.max_vx = self.s30_vx
+        elif msg.buttons[4] == 1:
+            self.max_vx = self.s40_vx
+        elif msg.buttons[1] == 1:
+            self.max_vx = self.s50_vx
+
         linear_input = msg.axes[self.linear_axis]
         angular_input = msg.axes[self.angular_axis]
 
@@ -92,7 +103,6 @@ class joy2ackermann:
 
 
 if __name__ == "__main__":
-
     rospy.init_node("joy2ackermann")
     j2a = joy2ackermann()
     j2a.run()

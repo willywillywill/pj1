@@ -1,0 +1,22 @@
+description: Ultralytics YOLO26n model trained on /content/speed_limit/data.yaml
+author: Ultralytics
+date: "2026-12-26T22:55:16.239365+00:00"
+version: "8.4.261"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: speed_30
+  1: speed_40
+  2: speed_50
+args:
+  quantize: 16
+  embed: null
+channels: 3
+end2end: false
