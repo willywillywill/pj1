@@ -1,7 +1,7 @@
 <launch>
             <arg name="deadzone" default="0.05" />
             <arg name="joy_dev" default="/dev/input/js0" />
-            <arg name="com_port" default="/dev/ttyUSB1" />
+            <arg name="com_port" default="/dev/ttyUSB0" />
 
             <node pkg="joy" type="joy_node" name="joy_node">
                   <param name="dev" value="$(arg joy_dev)"/>
@@ -10,16 +10,17 @@
             </node>
             
             <node pkg="car"
-                  type="move.py"
-                  name="move"
-                  output="screen"> 
+                  type="joy.py"
+                  name="joy"
+                  > 
                   <param name="publish_rate" value="10" />
                   <param name="linear_axis" value="1"/>
                   <param name="angular_axis" value="2"/>
                   <param name="wheelbase" value="0.235"/>
             </node>
 
-            <node pkg="car" type="driver.py" name="driver">
+            <node pkg="car" type="driver.py" name="driver"
+                  output="screen">
                   <param name="com_port" value="$(arg com_port)" />
             </node>
 

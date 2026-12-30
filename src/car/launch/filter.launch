@@ -2,7 +2,17 @@
   <arg name="model" default="/ros_ws/src/yolo/models/best_ncnn_model"/>
   <arg name="image_topic" default="/camera/color/image_raw"/>
   <arg name="conf" default="0.5"/>
-  
+
+  <include file="$(find astra_camera)/launch/astra_pro.launch">
+        <arg name="camera_name" value="camera"/>
+        <arg name="depth_align" value="true"/>
+        <arg name="enable_point_cloud" value="true"/>
+        <arg name="enable_point_cloud_xyzrgb" value="true"/>
+        <arg name="enable_color" value="true"/>
+        <arg name="enable_depth" value="true"/>
+        <arg name="enable_ir" value="false"/>          
+  </include> 
+
   <node pkg="yolo" type="speed_sign_node.py" name="speed_sign" output="screen">
         <param name="model" value="$(arg model)"/>
         <param name="image_topic" value="$(arg image_topic)"/>

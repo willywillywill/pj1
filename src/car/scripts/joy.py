@@ -7,8 +7,7 @@ from sensor_msgs.msg import Joy
 from sensor_msgs.msg import JointState
 from ackermann_msgs.msg import AckermannDriveStamped
 
-def clamp(value, minimum, maximum):
-    return max(minimum, min(maximum, value))
+
 
 class joy2ackermann:
     def __init__(self):
@@ -18,15 +17,11 @@ class joy2ackermann:
 
         self.max_vx = rospy.get_param("~max_x", 1.0)
         self.max_wz = rospy.get_param("~max_z", 3.0)
-        self.wheelbase = rospy.get_param("~wheelbase", 0.235)
         self.max_axis_x = 1.0
         self.max_axis_z = 1.0
-        self.min_vx = 0.05
-        self.start_vx = 0.3
 
-        self.s30_vx = 0.83 # X 3
-        self.s40_vx = 1.11 # Y 4
-        self.s50_vx = 1.39 # B 1
+
+        self.joy_turn = [0.5, 1.39, 999, 0.83, 1.11] # A B _ X Y
 
         self.vx = 0
         self.wz = 0
@@ -35,11 +30,6 @@ class joy2ackermann:
             "/joy",
             Joy,
             self.joy_callback
-        )
-        self.twist_sub = rospy.Subscriber(
-            "/cmd_vel",
-            Twist,
-            self.twist_callback
         )
 
         self.ackermann_pub = rospy.Publisher(
@@ -53,7 +43,7 @@ class joy2ackermann:
     def run(self):
         rate = rospy.Rate(self.publish_rate)
         while not rospy.is_shutdown():
-            print("cmd-> ", self.vx, self.wz)
+            #print("cmd-> ", self.vx, self.wz)
 
             ackermann_msg = AckermannDriveStamped()
             ackermann_msg.header.stamp = rospy.Time.now()
@@ -64,12 +54,10 @@ class joy2ackermann:
         
 
     def joy_callback(self, msg):
-        if msg.buttons[3] == 1:
-            self.max_vx = self.s30_vx
-        elif msg.buttons[4] == 1:
-            self.max_vx = self.s40_vx
-        elif msg.buttons[1] == 1:
-            self.max_vx = self.s50_vx
+        for i in range(5):
+            if msg.buttons[i] == 1:
+                self.max_vx = self.joy_turn[i]
+                break
 
         linear_input = msg.axes[self.linear_axis]
         angular_input = msg.axes[self.angular_axis]
@@ -82,24 +70,6 @@ class joy2ackermann:
 
         self.vx = vx
         self.wz = wz
-
-
-    def twist_callback(self, msg):
-        speed = msg.linear.x
-        yaw_rate = msg.angular.z
-
-        if (abs(speed) < self.min_vx):
-            self.vx = 0
-            self.wz = 0
-            return 
-
-        if self.min_vx <= abs(speed) < self.start_vx:
-            speed = math.copysign(self.start_vx, speed)
-
-        angle = math.atan(self.wheelbase * yaw_rate / speed)       
-
-        self.vx = speed
-        self.wz = angle
 
 
 if __name__ == "__main__":
